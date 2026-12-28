@@ -695,7 +695,7 @@ class modSubventions extends DolibarrModules
 			'titre' => 'MenuListFundings',
 			'mainmenu' => 'subventions',
 			'leftmenu' => 'subventions_financement_list',
-			'url' => '/subventions/financement_list.php',
+			'url' => '/subventions/financement_list.php?leftmenu=subventions_financement_list',
 			'langs' => 'subventions@subventions',
 			'position' => $r,
 			'enabled' => 'isModEnabled("subventions")',
@@ -704,23 +704,67 @@ class modSubventions extends DolibarrModules
 			'user' => 2,
 			'object' => 'Financement'
 		);
-		// TODO Lorsqu'on aura ajouté des statuts aux financement, ajouter un menu accordéon ici.
-		// https://github.com/disQutons/dolibarr_module_subventions/issues/1
-		/*$this->menu[$r++] = array(
+		// Menu accordéon : financements par statut, affiché quand la liste des financements est ouverte
+		$this->menu[$r++] = array(
 			'fk_menu' => 'fk_mainmenu=subventions,fk_leftmenu=subventions_financement_list',
 			'type' => 'left',
-			'titre' => 'MenuValidatedSubvention',
+			'titre' => 'MenuDraftFunding',
 			'mainmenu' => 'subventions',
-			'leftmenu' => 'subventions_financement_validated',
-			'url' => '/subventions/financement_list.php?leftmenu=subventions_financement_list&search_montant_fin=0&search_montant_ref=0',
+			'leftmenu' => 'subventions_financement_draft',
+			'url' => '/subventions/financement_list.php?search_status=0&leftmenu=subventions_financement_list',
 			'langs' => 'subventions@subventions',
 			'position' => $r,
-			'enabled' => 'isModEnabled("subventions")',
+			'enabled' => 'isModEnabled("subventions") && $leftmenu==\'subventions_financement_list\'',
 			'perms' => '$user->hasRight("subventions", "financement", "read")',
 			'target' => '',
 			'user' => 2,
 			'object' => 'Financement'
-		);*/
+		);
+		$this->menu[$r++] = array(
+			'fk_menu' => 'fk_mainmenu=subventions,fk_leftmenu=subventions_financement_list',
+			'type' => 'left',
+			'titre' => 'MenuValidatedFunding',
+			'mainmenu' => 'subventions',
+			'leftmenu' => 'subventions_financement_validated',
+			'url' => '/subventions/financement_list.php?search_status=1&leftmenu=subventions_financement_list',
+			'langs' => 'subventions@subventions',
+			'position' => $r,
+			'enabled' => 'isModEnabled("subventions") && $leftmenu==\'subventions_financement_list\'',
+			'perms' => '$user->hasRight("subventions", "financement", "read")',
+			'target' => '',
+			'user' => 2,
+			'object' => 'Financement'
+		);
+		$this->menu[$r++] = array(
+			'fk_menu' => 'fk_mainmenu=subventions,fk_leftmenu=subventions_financement_list',
+			'type' => 'left',
+			'titre' => 'MenuAcceptedFunding',
+			'mainmenu' => 'subventions',
+			'leftmenu' => 'subventions_financement_accepted',
+			'url' => '/subventions/financement_list.php?search_status=2&leftmenu=subventions_financement_list',
+			'langs' => 'subventions@subventions',
+			'position' => $r,
+			'enabled' => 'isModEnabled("subventions") && $leftmenu==\'subventions_financement_list\'',
+			'perms' => '$user->hasRight("subventions", "financement", "read")',
+			'target' => '',
+			'user' => 2,
+			'object' => 'Financement'
+		);
+		$this->menu[$r++] = array(
+			'fk_menu' => 'fk_mainmenu=subventions,fk_leftmenu=subventions_financement_list',
+			'type' => 'left',
+			'titre' => 'MenuRefusedFunding',
+			'mainmenu' => 'subventions',
+			'leftmenu' => 'subventions_financement_refused',
+			'url' => '/subventions/financement_list.php?search_status=3&leftmenu=subventions_financement_list',
+			'langs' => 'subventions@subventions',
+			'position' => $r,
+			'enabled' => 'isModEnabled("subventions") && $leftmenu==\'subventions_financement_list\'',
+			'perms' => '$user->hasRight("subventions", "financement", "read")',
+			'target' => '',
+			'user' => 2,
+			'object' => 'Financement'
+		);
 		/* END MODULEBUILDER LEFTMENU FINANCEMENT */
 		/* BEGIN MODULEBUILDER LEFTMENU PAIEMENT */
 		$this->menu[$r++] = array(
