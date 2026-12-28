@@ -1,4 +1,12 @@
 # CHANGELOG MODULE SUBVENTIONS POUR [DOLIBARR ERP CRM](https://www.dolibarr.org)
+## 1.3.2
+- FIX #70 Statistiques : liste blanche pour les paramètres mode et montant, qui étaient insérés tels quels dans les requêtes SQL
+- FIX #66 Mise en page du tableau de bord : débordement des tableaux et défauts d'affichage de la page d'accueil (PR #68)
+- ADD #65 Déclaration des éléments de contact et types de contacts par défaut pour les subventions, financements et paiements (PR #67)
+- ADD #71 Menu accordéon des financements par statut (Non déposés, Attente de réponse, Accordés, Refusés)
+- DEL #72 Retrait du ping de télémétrie envoyé à l'activation du module
+- DEL #72 Retrait du code de débogage du recalcul, des exemples ModuleBuilder (confirmation xxx, test Selenium) et des TODO obsolètes
+
 ## 1.3.1
 - FIX #33 Modèles de numérotation standards activés par défaut et codes raccourcis (SUB, FIN et PAI), masques de numérotation préremplis dès l'activation du module
 - FIX #34 Noms explicites des fichiers d'import et d'export, et exemples de valeurs restaurés pour les financements et les paiements
