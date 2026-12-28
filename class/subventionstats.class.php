@@ -120,7 +120,7 @@ class SubventionStats extends Stats
 		$this->mode = $mode;
 		$this->socid = ($socid > 0 ? $socid : 0);
 		$this->userid = $userid;
-		$this->fundingsource = $object_fundingsource;				
+		$this->fundingsource = (int) $object_fundingsource;
 
 		if ($this->mode === 'subvention') {
 			$this->date_stat = $this->sanitizeDateStat(getDolGlobalString('SUBVENTIONS_STATISTIC_DATE'));
@@ -166,7 +166,8 @@ class SubventionStats extends Stats
 		}
 		
 		$this->field = 'ref';
-		$this->montant = $montant;
+		// Liste blanche : la colonne de montant est insérée telle quelle dans les requêtes SQL
+		$this->montant = in_array($montant, array('montant_dem', 'montant_acc', 'montant_fin', 'montant_att', 'montant_ref'), true) ? $montant : 'montant_acc';
 	}
 
 

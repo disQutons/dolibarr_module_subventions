@@ -84,11 +84,16 @@ $langs->loadLangs(array("subventions@subventions"));
 
 $action = GETPOST('action', 'aZ09');
 
-// TODO Réfléchir à comment modifier $mode et $montant. Créer un second objet ?
-$mode = GETPOST("mode","alpha") ? GETPOST("mode","alpha") : 'subvention';
-if ($mode== -1) { $mode = 'subvention'; }
+// Type d'objet et colonne de montant : liste blanche, car ces valeurs sont utilisées telles quelles dans les requêtes SQL
+$mode = GETPOST('mode', 'aZ09');
+if (!in_array($mode, array('subvention', 'financement'), true)) {
+	$mode = 'subvention';
+}
 
-$montant = GETPOST("montant") ? GETPOST("montant") : 'montant_acc';
+$montant = GETPOST('montant', 'aZ09');
+if (!in_array($montant, array('montant_dem', 'montant_acc', 'montant_fin', 'montant_att', 'montant_ref'), true)) {
+	$montant = 'montant_acc';
+}
 
 $userid = GETPOSTINT('userid');
 $object_status = GETPOST('object_status', 'intcomma');
