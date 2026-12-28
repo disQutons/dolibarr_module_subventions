@@ -501,9 +501,6 @@ class modSubventions extends DolibarrModules
 		);
 		/* END MODULEBUILDER TOPMENU */
 
-		// TODO Lorsque le fix sera apporté, on pourra retirer les leftmenu= dans les url
-		// https://github.com/Dolibarr/dolibarr/issues/39584
-		
 		/* BEGIN MODULEBUILDER LEFTMENU SUBVENTION */
 		$this->menu[$r++] = array(
 			'fk_menu' => 'fk_mainmenu=subventions',
@@ -1108,27 +1105,6 @@ class modSubventions extends DolibarrModules
 					"INSERT INTO ".MAIN_DB_PREFIX."document_model (nom, type, entity) VALUES('generic_".strtolower($myTmpObjectKey)."_odt', '".$this->db->escape(strtolower($myTmpObjectKey))."', ".((int) $conf->entity).")"
 				));
 			}
-		}
-
-        // Ping de télémétrie : envoi silencieux lors de l'activation
-		if (function_exists('curl_init')) {
-			$ping_url = 'https://disqutons.fr/dolibarr/custom/statsmodules/ver.php'
-				.'?m='.urlencode($this->rights_class)
-				.'&v='.urlencode($this->version)
-				.'&d='.urlencode(DOL_VERSION)
-				.'&h='.md5(DOL_DATA_ROOT);
- 
-			$ch = curl_init($ping_url);
-			curl_setopt_array($ch, array(
-				CURLOPT_RETURNTRANSFER => true,  // ne pas afficher la réponse
-				CURLOPT_TIMEOUT        => 1,     // abandon après 1 s (non-bloquant)
-				CURLOPT_CONNECTTIMEOUT => 1,     // timeout de connexion
-				CURLOPT_FOLLOWLOCATION => false, // ne pas suivre les redirections
-				CURLOPT_SSL_VERIFYPEER => true,  // vérifier le certificat SSL
-				CURLOPT_USERAGENT      => 'Dolibarr/'.DOL_VERSION.' modKeyVault/'.$this->version,
-			));
-			curl_exec($ch);   // on lance et on ignore volontairement la réponse
-			curl_close($ch);
 		}
 
 		// Filet de sécurité : ajoute les colonnes que les scripts SQL n'auraient pas pu créer

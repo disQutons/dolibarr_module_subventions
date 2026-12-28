@@ -403,12 +403,6 @@ $help_url = '';
 
 llxHeader('', $title, $help_url, '', 0, 0, '', '', '', 'mod-subventions page-card');
 
-// TODO Debug recalcul
-if ($action == 'recalcul'){
-	$recalcul = majMontantsFinancementSubvention($object);
-	dol_syslog("Recalcul: ".$recalcul, LOG_ERR);
-}
-
 
 // Part to create
 if ($action == 'create') {
@@ -704,9 +698,6 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 		}
 
 		if (empty($reshook)) {
-
-			// TODO Debug button
-			//print dolGetButtonAction('', $langs->trans('Recalcul'), 'default', $_SERVER["PHP_SELF"].'?id='.$object->id.'&action=recalcul&token='.newToken(), '', $permissiontoadd);
 
 			// Validate
 			if ($object->status == $object::STATUS_DRAFT) {

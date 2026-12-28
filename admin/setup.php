@@ -124,14 +124,6 @@ $formSetup->newItem('ProjectModule')->setAsTitle();
 $formSetup->newItem('SUBVENTIONS_PROJECT')->setAsYesNo();
 
 // Vue d'ensemble du projet, montant à afficher
-// TODO vérifier bon fonctionnement Attention au nom des variables spécifiquement utilisées dans lib/subvention_lib.php
-/*$TField = array(
-	'm_dem' => $langs->trans('AmountRequested'),
-	'm_acc' => $langs->trans('AmountAccepted'),
-	'm_fin' => $langs->trans('AmountFinanced'),
-	'm_att' => $langs->trans('AmountPending'),
-	'm_ref' => $langs->trans('AmountRefused'),
-);*/
 $TField = array(
 	'montant_dem' => $langs->trans('AmountRequested'),
 	'montant_acc' => $langs->trans('AmountAccepted'),
